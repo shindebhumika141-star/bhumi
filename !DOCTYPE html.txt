@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Rituuu 💖</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+overflow-x:hidden;
+background:linear-gradient(135deg,#ffd6ea,#fff0f7);
+color:#7a3055;
+text-align:center;
+}
+
+.screen{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.hidden{
+display:none;
+}
+
+h1{
+font-size:3rem;
+margin-bottom:15px;
+}
+
+p{
+font-size:1.2rem;
+line-height:1.8;
+max-width:800px;
+}
+
+button{
+padding:15px 30px;
+border:none;
+border-radius:50px;
+background:#ff5fa9;
+color:white;
+font-size:1.1rem;
+cursor:pointer;
+margin-top:25px;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+max-width:850px;
+}
+
+.cat{
+width:280px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+margin-top:20px;
+}
+
+.final-photo{
+width:350px;
+max-width:90%;
+border-radius:25px;
+box-shadow:0 15px 35px rgba(0,0,0,0.2);
+margin-bottom:20px;
+}
+
+.balloon{
+position:fixed;
+bottom:-100px;
+font-size:40px;
+animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+from{
+transform:translateY(0);
+}
+to{
+transform:translateY(-120vh);
+}
+}
+
+.heart{
+position:fixed;
+font-size:25px;
+animation:heartUp 8s linear forwards;
+}
+
+@keyframes heartUp{
+from{
+transform:translateY(100vh);
+opacity:1;
+}
+to{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+.sparkle{
+font-size:2rem;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.2);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+
+<div id="page1" class="screen">
+
+<div class="sparkle">✨</div>
+
+<h1>🎂 Happy Birthday Rituuu 🎂</h1>
+
+<p>
+Someone very special has a birthday today...
+</p>
+
+<img src="cat.png" class="cat">
+
+<button onclick="openGift()">
+Open Your Birthday Surprise 🎁
+</button>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div id="page2" class="screen hidden">
+
+<div class="card">
+
+<h1>💖 For You 💖</h1>
+
+<p>
+
+I hope something sooo beautiful happens to you
+that you forget everything that has hurt you so far.
+
+<br><br>
+
+I wish I could have been even half as good a friend
+as you have been for me.
+
+<br><br>
+
+Happy Birthday Rituuu ❤️
+
+<br><br>
+
+I wish you positivity, confidence,
+and good luck bbg.
+
+<br><br>
+
+Be safe every day. ✨
+
+</p>
+
+<button onclick="showQuiz()">
+Continue 💕
+</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div id="page3" class="screen hidden">
+
+<div class="card">
+
+<h1>🎮 Friendship Quiz</h1>
+
+<p>
+Who gives the best advice?
+</p>
+
+<button onclick="showAnswer()">
+Me 😎
+</button>
+
+<br>
+
+<button onclick="showAnswer()">
+Rituuu 💖
+</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 4 -->
+
+<div id="page4" class="screen hidden">
+
+<div class="card">
+
+<h1>✨ Correct Answer ✨</h1>
+
+<p>
+Rituuu is amazing 💖
+</p>
+
+<button onclick="showFinal()">
+One Last Surprise 🎁
+</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 5 -->
+
+<div id="page5" class="screen hidden">
+
+<img src="us.jpg" class="final-photo">
+
+<h1>💜 Forever Grateful For You 💜</h1>
+
+<p>
+
+Thank you for being part of my life.
+
+<br><br>
+
+Happy Birthday Rituuu 🎂
+
+<br><br>
+
+Forever grateful for you ❤️
+
+</p>
+
+</div>
+
+<script>
+
+for(let i=0;i<18;i++){
+
+let balloon=document.createElement("div");
+
+balloon.className="balloon";
+
+balloon.innerHTML="🎈";
+
+balloon.style.left=Math.random()*100+"vw";
+
+balloon.style.animationDuration=
+(6+Math.random()*6)+"s";
+
+document.body.appendChild(balloon);
+
+}
+
+function confetti(){
+
+for(let i=0;i<200;i++){
+
+let conf=document.createElement("div");
+
+conf.style.position="fixed";
+
+conf.style.width="8px";
+
+conf.style.height="8px";
+
+conf.style.left=Math.random()*100+"vw";
+
+conf.style.top="-20px";
+
+conf.style.background=
+`hsl(${Math.random()*360},100%,60%)`;
+
+conf.style.animation=
+"floatUp 4s linear reverse";
+
+document.body.appendChild(conf);
+
+setTimeout(()=>{
+conf.remove();
+},4000);
+
+}
+
+}
+
+function openGift(){
+
+document.getElementById("page1")
+.classList.add("hidden");
+
+document.getElementById("page2")
+.classList.remove("hidden");
+
+document.getElementById("music").play();
+
+confetti();
+
+}
+
+function showQuiz(){
+
+document.getElementById("page2")
+.classList.add("hidden");
+
+document.getElementById("page3")
+.classList.remove("hidden");
+
+}
+
+function showAnswer(){
+
+document.getElementById("page3")
+.classList.add("hidden");
+
+document.getElementById("page4")
+.classList.remove("hidden");
+
+}
+
+function showFinal(){
+
+document.getElementById("page4")
+.classList.add("hidden");
+
+document.getElementById("page5")
+.classList.remove("hidden");
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="💜";
+
+heart.style.left=
+Math.random()*100+"vw";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+},500);
+
+}
+
+</script>
+
+</body>
+</html>
